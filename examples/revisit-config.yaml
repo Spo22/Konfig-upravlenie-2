@@ -1,0 +1,5 @@
+package: A
+repository: revisit.yaml
+test_mode: true
+ascii_tree: true
+max_depth: 3

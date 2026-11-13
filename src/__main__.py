@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 from .config import load_config
+from .graph import TestRepository, build_graph
 from .maven import MavenRepository
 
 
@@ -27,10 +28,19 @@ def execute(args, config):
         for key, value in asdict(config).items():
             print(f"{key}={value}")
         return
+    repository = make_repository(args.config.parent, config)
+    if args.direct:
+        print("\n".join(repository.dependencies(config.package)))
+        return
+    graph = build_graph(config.package, repository, config.max_depth)
+    for node, children in graph.items():
+        print(f"{node}: {', '.join(children) or '-'}")
+
+
+def make_repository(directory, config):
     if config.test_mode:
-        raise ValueError("Test graph support requires stage 3")
-    repository = MavenRepository(config.repository)
-    print("\n".join(repository.dependencies(config.package)))
+        return TestRepository(directory / config.repository)
+    return MavenRepository(config.repository)
 
 
 if __name__ == "__main__":

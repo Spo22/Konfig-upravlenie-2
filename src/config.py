@@ -48,9 +48,12 @@ def validate(config, directory):
         if not config.repository or not graph_file.is_file():
             raise ValueError("repository: expected a graph file")
         return
-    url = urlsplit(config.repository)
+    validate_url(config.repository)
+
+
+def validate_url(repository):
+    url = urlsplit(repository)
     if url.scheme not in {"http", "https"} or not url.hostname:
         raise ValueError("repository: expected an HTTP(S) repository URL")
     if url.query or url.fragment:
         raise ValueError("repository: URL must have no query or fragment")
-

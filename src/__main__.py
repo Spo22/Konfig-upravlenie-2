@@ -7,6 +7,7 @@ import yaml
 from .config import load_config
 from .graph import TestRepository, build_graph
 from .maven import MavenRepository
+from .order import load_order
 
 
 def main():
@@ -15,6 +16,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--show-config", action="store_true")
     mode.add_argument("--direct", action="store_true")
+    mode.add_argument("--order", action="store_true")
     args = parser.parse_args()
     try:
         config = load_config(args.config)
@@ -33,6 +35,9 @@ def execute(args, config):
         print("\n".join(repository.dependencies(config.package)))
         return
     graph = build_graph(config.package, repository, config.max_depth)
+    if args.order:
+        print("\n".join(load_order(graph, config.package)))
+        return
     for node, children in graph.items():
         print(f"{node}: {', '.join(children) or '-'}")
 

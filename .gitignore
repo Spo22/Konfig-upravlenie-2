@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+out/
+target/
+.idea/
+.vscode/
+*.iml
+*.jar
+*.zip
+*.bundle

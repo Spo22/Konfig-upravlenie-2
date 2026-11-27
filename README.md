@@ -99,25 +99,7 @@ py -3.10 -m unittest discover -s tests -v
 Стрелка идёт от потребителя к зависимости. `[shared]` в ASCII отмечает
 вершину, которая уже встречалась. См. [сравнение с Maven DOT][compare].
 
-## Подготовка к публикации
 
-История использует нейтрального автора. Если требуется указать своё
-имя, выполните в клоне bundle следующий блок PowerShell, заменив значения:
-
-```powershell
-git config user.name "Имя Фамилия"
-git config user.email "ваш-email-из-GitHub"
-git config commit.gpgsign false
-$amend = 'git commit --amend --no-edit --reset-author'
-git rebase --root --exec $amend
-git log --reverse --format=fuller
-```
-
-Создайте пустой репозиторий GitHub без начального README. Подставьте
-его адрес и отправьте ветку main самостоятельно:
-
-```powershell
-git remote set-url origin https://github.com/LOGIN/REPOSITORY.git
 git push -u origin main
 ```
 
